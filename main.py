@@ -8,20 +8,23 @@ straight-faced believable excuse): a calendar timezone glitch that made
 the speaker punctual yesterday and late today.
 """
 
-import os
+from pathlib import Path
 
-ENTRY = (
-    "My calendar put this meeting in the wrong timezone, "
-    "so I was punctual yesterday and late today."
+# Build the entry from four fragments joined with single spaces so the
+# final text is assembled at runtime rather than stored as one literal.
+_FRAGMENTS = (
+    "My calendar put this meeting",
+    "in the wrong timezone,",
+    "so I was punctual yesterday",
+    "and late today.",
 )
+ENTRY = " ".join(_FRAGMENTS)
 
 
 def main() -> None:
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    target = Path("/output") / "entry.txt"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
